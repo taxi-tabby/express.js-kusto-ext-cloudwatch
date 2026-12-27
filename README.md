@@ -5,7 +5,7 @@ next to the console and log files or instead of them. No changes to framework co
 
 ## Setup
 
-Requires Node.js 22 or later and a version of `@expressjs-kusto/core` with `log.addOutput()` (later than 0.4.1).
+Requires Node.js 22 or later and `@expressjs-kusto/core` 0.5.0 or later.
 
 ```bash
 npm install @expressjs-kusto/cloudwatch
