@@ -80,8 +80,12 @@ Which role that is depends on [where the server runs](#where-the-server-runs). I
 
 ### 4. Send the last lines when the server stops
 
-The framework installs no signal handlers. Without one the process ends at once, and about the last second of logs is
-lost. Add this to the end of `src/index.ts`:
+Without a clean end about the last second of logs is lost. With core 0.7.0 or later there is nothing to add if your
+`src/index.ts` calls `app.shutdown()` when it gets a stop signal, as in every project created since then: it sends the
+remaining lines last. In development (`NODE_ENV=development`) that file ends at once instead.
+
+If `src/index.ts` was made by an older version, replace its shutdown function, or add
+[the current one](https://github.com/taxi-tabby/express.js-kusto/blob/main/docs/01-core-architecture.md#서버-수명-keep-alive-와-종료-드레인). With core 0.6 or earlier add this to the end of the file:
 
 ```typescript
 async function shutdown(): Promise<void> {
@@ -93,8 +97,8 @@ process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
 ```
 
-Have only one such function. If your project already handles `SIGTERM`, for example for `@expressjs-kusto/schedule` or
-`@expressjs-kusto/queue`, keep that one. All it needs for the log is `await app.stop()` before `process.exit()`.
+Have only one such function. If your project already handles `SIGTERM`, keep that one. All it needs for the log is
+`await app.stop()` before `process.exit()`.
 
 ### 5. Look at the log
 
