@@ -1,6 +1,6 @@
 {
   "name": "@expressjs-kusto/cloudwatch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "CloudWatch Logs extension for the Express.js-Kusto framework — sends the framework log to AWS CloudWatch Logs, next to or instead of the console and log files.",
   "keywords": [
     "express",
